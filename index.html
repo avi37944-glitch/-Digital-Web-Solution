@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Web Solution | Multi-Page Digital Agency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #050816;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .bg-mesh {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            background: radial-gradient(circle at 15% 15%, rgba(79, 70, 229, 0.25), transparent 45%),
+                        radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.22), transparent 45%),
+                        radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.22), transparent 50%),
+                        #050816;
+        }
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: 0.42;
+            animation: floatBlob 16s infinite ease-in-out alternate;
+        }
+        .blob-1 { width: 460px; height: 460px; background: #4f46e5; top: -120px; left: -120px; }
+        .blob-2 { width: 420px; height: 420px; background: #06b6d4; bottom: -120px; right: -120px; animation-delay: -5s; }
+        .blob-3 { width: 340px; height: 340px; background: #9333ea; top: 42%; left: 38%; animation-delay: -10s; }
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(45px, -30px) scale(1.08); }
+            100% { transform: translate(-35px, 45px) scale(0.95); }
+        }
+        .glass {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #38bdf8, #818cf8, #e879f9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .page-section {
+            display: none;
+            animation: pageReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes pageReveal {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nav-link.active-nav {
+            color: #22d3ee;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- Animated Background -->
+    <div class="bg-mesh" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header class="fixed top-0 inset-x-0 z-50 glass border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3 shrink-0">
+                <span class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-cyan-500 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-cyan-500/25">
+                    <i class="fa-solid fa-layer-group text-white text-lg"></i>
+                </span>
+                <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white">
+                    Digital Web <span class="text-cyan-400">Solution</span>
+                </span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium">
+                <button type="button" data-page="home" onclick="navigateTo('home')" class="nav-link active-nav text-slate-200 hover:text-cyan-300 transition">Home</button>
+                <button type="button" data-page="services" onclick="navigateTo('services')" class="nav-link text-slate-300 hover:text-cyan-300 transition">Services</button>
+                <button type="button" data-page="portfolio" onclick="navigateTo('portfolio')" class="nav-link text-slate-300 hover:text-cyan-300 transition">Portfolio</button>
+                <button type="button" data-page="about" onclick="navigateTo('about')" class="nav-link text-slate-300 hover:text-cyan-300 transition">About</button>
+                <button type="button" data-page="contact" onclick="navigateTo('contact')" class="nav-link text-slate-300 hover:text-cyan-300 transition">Inquiry</button>
+                <a id="header-wa-btn" href="https://wa.me/919714819110?text=Hello%20%26%20Welcome%20to%20Digital%20Web%20Solution!" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-bold hover:shadow-lg hover:shadow-emerald-500/30 transition flex items-center gap-2 shrink-0">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>WhatsApp</span>
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button type="button" id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden w-11 h-11 rounded-xl glass flex items-center justify-center text-xl text-white">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden glass border-t border-slate-800 px-4 py-5 space-y-2">
+            <button type="button" onclick="navigateTo('home')" class="block w-full text-left px-4 py-3 rounded-xl text-slate-100 hover:bg-slate-800/70 font-medium">Home</button>
+            <button type="button" onclick="navigateTo('services')" class="block w-full text-left px-4 py-3 rounded-xl text-slate-100 hover:bg-slate-800/70 font-medium">Services</button>
+            <button type="button" onclick="navigateTo('portfolio')" class="block w-full text-left px-4 py-3 rounded-xl text-slate-100 hover:bg-slate-800/70 font-medium">Portfolio</button>
+            <button type="button" onclick="navigateTo('about')" class="block w-full text-left px-4 py-3 rounded-xl text-slate-100 hover:bg-slate-800/70 font-medium">About</button>
+            <button type="button" onclick="navigateTo('contact')" class="block w-full text-left px-4 py-3 rounded-xl text-cyan-300 hover:bg-slate-800/70 font-semibold">Inquiry</button>
+            <a href="https://wa.me/919714819110?text=Hello%20%26%20Welcome%20to%20Digital%20Web%20Solution!" target="_blank" rel="noopener noreferrer" class="mt-3 w-full py-3.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Direct WhatsApp Inquiry</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Multi-Page Content -->
+    <main class="pt-28 pb-28 lg:pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-screen">
+
+        <!-- HOME PAGE -->
+        <section id="home" class="page-section active">
+            <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center py-6 sm:py-12">
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-cyan-400/30 text-cyan-300 text-xs sm:text-sm font-bold tracking-wide mb-6">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>Welcome to Digital Web Solution</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl xl:text-6xl font-extrabold leading-tight tracking-tight mb-6">
+                        Welcome to <span class="text-gradient">Digital Web Solution</span><br>
+                        Websites That Turn Visitors Into Clients.
+                    </h1>
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                        We design and engineer fast, responsive, multi-page websites, animated brand experiences, and high-converting inquiry funnels built for desktop and mobile perfection.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <button type="button" onclick="navigateTo('contact')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-cyan-500 to-teal-400 text-slate-950 font-extrabold text-base shadow-xl shadow-cyan-500/25 hover:scale-[1.02] transition flex items-center justify-center gap-2">
+                            <span>Get Instant Quote</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <a href="https://wa.me/919714819110?text=Hello%20%26%20Welcome%20to%20Digital%20Web%20Solution!" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-base shadow-xl shadow-emerald-500/20 transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>WhatsApp Inquiry</span>
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 sm:gap-5 mt-10">
+                        <div class="glass rounded-2xl p-4 text-center">
+                            <p class="text-2xl sm:text-3xl font-extrabold text-cyan-400">100%</p>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">Responsive UI</p>
+                        </div>
+                        <div class="glass rounded-2xl p-4 text-center">
+                            <p class="text-2xl sm:text-3xl font-extrabold text-indigo-400">5 Pages</p>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">Structured Flow</p>
+                        </div>
+                        <div class="glass rounded-2xl p-4 text-center">
+                            <p class="text-2xl sm:text-3xl font-extrabold text-emerald-400">Fast</p>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">Lead Capture</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- High-Conversion Quick Inquiry Card on Home -->
+                <div class="lg:col-span-5">
+                    <div class="glass rounded-3xl p-6 sm:p-8 border border-cyan-400/25 shadow-2xl">
+                        <div class="flex items-center justify-between mb-5">
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-cyan-400 font-bold">Quick Inquiry</p>
+                                <h2 class="text-2xl font-extrabold text-white mt-1">Start Your Project Today</h2>
+                            </div>
+                            <span class="w-11 h-11 rounded-2xl bg-cyan-500/15 text-cyan-300 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-bolt"></i>
+                            </span>
+                        </div>
+                        <form id="homeInquiryForm" class="space-y-4">
+                            <div>
+                                <label for="home-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Full Name</label>
+                                <input id="home-name" type="text" required placeholder="Enter your name" class="w-full px-4 py-3 rounded-xl bg-slate-950/75 border border-slate-700 focus:border-cyan-400 outline-none text-white text-sm">
+                            </div>
+                            <div>
+                                <label for="home-phone" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Phone Number</label>
+                                <input id="home-phone" type="tel" required placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl bg-slate-950/75 border border-slate-700 focus:border-cyan-400 outline-none text-white text-sm">
+                            </div>
+                            <div>
+                                <label for="home-service" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Service Needed</label>
+                                <select id="home-service" required class="w-full px-4 py-3 rounded-xl bg-slate-950/75 border border-slate-700 focus:border-cyan-400 outline-none text-white text-sm">
+                                    <option value="Multi-Page Business Website">Multi-Page Business Website</option>
+                                    <option value="Custom Web Application">Custom Web Application</option>
+                                    <option value="E-Commerce Store">E-Commerce Store</option>
+                                    <option value="UI/UX & Animation Design">UI/UX & Animation Design</option>
+                                    <option value="SEO & Speed Optimization">SEO & Speed Optimization</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 text-white font-bold hover:shadow-lg hover:shadow-cyan-500/30 transition flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Send Inquiry on WhatsApp</span>
+                            </button>
+                            <p id="home-feedback" class="text-xs text-emerald-300 hidden text-center font-medium"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES PAGE -->
+        <section id="services" class="page-section">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs uppercase tracking-widest text-cyan-400 font-bold">Core Capabilities</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold mt-2 mb-4">Digital Web Solution <span class="text-gradient">Services</span></h2>
+                <p class="text-slate-300 text-base sm:text-lg">Every package is built with clean architecture, responsive layouts, and conversion-focused CTAs.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <article class="glass rounded-3xl p-7 flex flex-col justify-between hover:border-cyan-400/50 transition">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-2xl mb-5">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Multi-Page Web Development</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">Structured, scalable multi-page websites with shared components, reusable cards, and smooth navigation.</p>
+                    </div>
+                    <button type="button" onclick="selectServiceAndInquire('Multi-Page Web Development')" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-white font-semibold text-sm transition">Inquire Now</button>
+                </article>
+
+                <article class="glass rounded-3xl p-7 flex flex-col justify-between hover:border-cyan-400/50 transition">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-2xl mb-5">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Animated UI/UX Design</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">Glassmorphic interfaces, fluid transitions, and strong visual hierarchy engineered to keep visitors engaged.</p>
+                    </div>
+                    <button type="button" onclick="selectServiceAndInquire('UI/UX & Animation Design')" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-white font-semibold text-sm transition">Inquire Now</button>
+                </article>
+
+                <article class="glass rounded-3xl p-7 flex flex-col justify-between hover:border-cyan-400/50 transition">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-fuchsia-500/20 text-fuchsia-300 flex items-center justify-center text-2xl mb-5">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">E-Commerce Solutions</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">High-trust storefronts with product showcases, mobile-first checkout flows, and instant WhatsApp sales triggers.</p>
+                    </div>
+                    <button type="button" onclick="selectServiceAndInquire('E-Commerce Store')" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-white font-semibold text-sm transition">Inquire Now</button>
+                </article>
+
+                <article class="glass rounded-3xl p-7 flex flex-col justify-between hover:border-cyan-400/50 transition">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-2xl mb-5">
+                            <i class="fa-solid fa-gauge-high"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">SEO & Performance Tuning</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">Semantic markup, fast load times, and responsive polish across 375px, 768px, and 1366px+ screens.</p>
+                    </div>
+                    <button type="button" onclick="selectServiceAndInquire('SEO & Speed Optimization')" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-white font-semibold text-sm transition">Inquire Now</button>
+                </article>
+
+                <article class="glass rounded-3xl p-7 flex flex-col justify-between hover:border-cyan-400/50 transition">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-2xl mb-5">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Custom Web Applications</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">Tailored portals, interactive dashboards, and client-side workflows built for reliability.</p>
+                    </div>
+                    <button type="button" onclick="selectServiceAndInquire('Custom Web Application')" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-white font-semibold text-sm transition">Inquire Now</button>
+                </article>
+
+                <article class="glass rounded-3xl p-7 flex flex-col justify-between hover:border-cyan-400/50 transition">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-sky-500/20 text-sky-300 flex items-center justify-center text-2xl mb-5">
+                            <i class="fa-solid fa-shield-check"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">QA, Handover & Support</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">Checkpoint reviews, documentation, README handover guides, and ongoing maintenance.</p>
+                    </div>
+                    <button type="button" onclick="selectServiceAndInquire('Maintenance & Handover')" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-white font-semibold text-sm transition">Inquire Now</button>
+                </article>
+            </div>
+        </section>
+
+        <!-- PORTFOLIO PAGE -->
+        <section id="portfolio" class="page-section">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs uppercase tracking-widest text-cyan-400 font-bold">Case Studies</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold mt-2 mb-4">Featured <span class="text-gradient">Projects</span></h2>
+                <p class="text-slate-300">Filter by category to preview how our layouts adapt across industries.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 mb-10">
+                <button type="button" onclick="filterPortfolio('all', this)" class="filter-btn px-5 py-2.5 rounded-full bg-cyan-400 text-slate-950 font-bold text-sm">All</button>
+                <button type="button" onclick="filterPortfolio('web', this)" class="filter-btn px-5 py-2.5 rounded-full glass text-slate-200 hover:text-white font-semibold text-sm">Websites</button>
+                <button type="button" onclick="filterPortfolio('ecom', this)" class="filter-btn px-5 py-2.5 rounded-full glass text-slate-200 hover:text-white font-semibold text-sm">E-Commerce</button>
+                <button type="button" onclick="filterPortfolio('saas', this)" class="filter-btn px-5 py-2.5 rounded-full glass text-slate-200 hover:text-white font-semibold text-sm">Web Apps</button>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="portfolio-card web glass rounded-3xl overflow-hidden">
+                    <div class="h-44 bg-gradient-to-br from-indigo-700 to-cyan-600 flex items-center justify-center text-5xl text-white/80">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold uppercase text-cyan-400">Multi-Page Website</span>
+                        <h3 class="text-xl font-bold mt-1 mb-2">Apex Advisory Group</h3>
+                        <p class="text-slate-400 text-sm mb-4">Executive corporate portal with lead-capture inquiry routing.</p>
+                        <button type="button" onclick="selectServiceAndInquire('Multi-Page Web Development')" class="text-cyan-300 hover:text-cyan-200 text-sm font-bold">Request Similar Build →</button>
+                    </div>
+                </div>
+
+                <div class="portfolio-card ecom glass rounded-3xl overflow-hidden">
+                    <div class="h-44 bg-gradient-to-br from-fuchsia-700 to-rose-600 flex items-center justify-center text-5xl text-white/80">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold uppercase text-fuchsia-400">E-Commerce</span>
+                        <h3 class="text-xl font-bold mt-1 mb-2">Verve Lifestyle Store</h3>
+                        <p class="text-slate-400 text-sm mb-4">Mobile-first catalog with instant WhatsApp order inquiries.</p>
+                        <button type="button" onclick="selectServiceAndInquire('E-Commerce Store')" class="text-cyan-300 hover:text-cyan-200 text-sm font-bold">Request Similar Build →</button>
+                    </div>
+                </div>
+
+                <div class="portfolio-card saas glass rounded-3xl overflow-hidden">
+                    <div class="h-44 bg-gradient-to-br from-emerald-700 to-teal-600 flex items-center justify-center text-5xl text-white/80">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold uppercase text-emerald-400">Web Application</span>
+                        <h3 class="text-xl font-bold mt-1 mb-2">MetricPulse Suite</h3>
+                        <p class="text-slate-400 text-sm mb-4">Interactive analytics landing experience with high trial conversion.</p>
+                        <button type="button" onclick="selectServiceAndInquire('Custom Web Application')" class="text-cyan-300 hover:text-cyan-200 text-sm font-bold">Request Similar Build →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT PAGE -->
+        <section id="about" class="page-section">
+            <div class="grid lg:grid-cols-2 gap-10 items-center">
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-cyan-400 font-bold">Execution Standard</span>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold mt-2 mb-5">Built for Clarity, <span class="text-gradient">Speed & Handover</span></h2>
+                    <p class="text-slate-300 leading-relaxed mb-4">
+                        Digital Web Solution delivers multi-page websites following structured planning, design tokens, reusable components, responsive QA checks, and clean handover documentation.
+                    </p>
+                    <p class="text-slate-400 leading-relaxed mb-6">
+                        Whether you are launching a startup, upgrading an agency site, or submitting an intern multi-page project, every screen stays consistent across desktop and mobile.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <button type="button" onclick="navigateTo('contact')" class="px-6 py-3.5 rounded-xl bg-cyan-400 text-slate-950 font-bold hover:bg-cyan-300 transition">Open Full Inquiry Form</button>
+                        <a href="https://wa.me/919714819110?text=Hello%20%26%20Welcome%20to%20Digital%20Web%20Solution!" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl glass text-emerald-300 font-bold hover:bg-slate-800 transition flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> Chat Now
+                        </a>
+                    </div>
+                </div>
+
+                <div class="glass rounded-3xl p-7 sm:p-8 space-y-5">
+                    <div class="flex items-start gap-4">
+                        <span class="w-11 h-11 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center shrink-0 font-bold">01</span>
+                        <div>
+                            <h3 class="font-bold text-white">Scope, Sitemap & Wireframes</h3>
+                            <p class="text-slate-400 text-sm">Clear page structure and navigation before styling begins.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <span class="w-11 h-11 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center shrink-0 font-bold">02</span>
+                        <div>
+                            <h3 class="font-bold text-white">Reusable Components & Tokens</h3>
+                            <p class="text-slate-400 text-sm">Consistent headers, cards, buttons, and inquiry forms.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <span class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 font-bold">03</span>
+                        <div>
+                            <h3 class="font-bold text-white">Responsive QA & Handover</h3>
+                            <p class="text-slate-400 text-sm">Verified across mobile, tablet, and widescreen displays.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT / INQUIRY PAGE -->
+        <section id="contact" class="page-section">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs uppercase tracking-widest text-cyan-400 font-bold">Direct Inquiry</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold mt-2 mb-4">Project <span class="text-gradient">Inquiry Form</span></h2>
+                <p class="text-slate-300">Share your name, phone number, and required service to open a pre-filled WhatsApp inquiry immediately.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-5 glass rounded-3xl p-7 sm:p-8 space-y-6">
+                    <h3 class="text-2xl font-bold text-white">Contact Channels</h3>
+                    <div class="flex items-center gap-4">
+                        <span class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xl">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </span>
+                        <div>
+                            <p class="text-xs text-slate-400 uppercase font-semibold">WhatsApp & Phone</p>
+                            <a href="tel:+919714819110" class="text-base font-bold text-white hover:text-cyan-300">+91 9714819110</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="w-12 h-12 rounded-2xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-envelope"></i>
+                        </span>
+                        <div>
+                            <p class="text-xs text-slate-400 uppercase font-semibold">Email</p>
+                            <a href="mailto:patelavi057@gmail.com" class="text-base font-bold text-white hover:text-cyan-300 break-all">patelavi057@gmail.com</a>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/919714819110?text=Hello%20%26%20Welcome%20to%20Digital%20Web%20Solution!" target="_blank" rel="noopener noreferrer" class="w-full py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold flex items-center justify-center gap-2 transition">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Open WhatsApp ("Hello & Welcome")</span>
+                    </a>
+                </div>
+
+                <div class="lg:col-span-7 glass rounded-3xl p-7 sm:p-8">
+                    <form id="fullInquiryForm" class="space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="inq-name" class="block text-sm font-semibold text-slate-200 mb-2">Your Name *</label>
+                                <input id="inq-name" type="text" required placeholder="Full Name" class="w-full px-4 py-3.5 rounded-xl bg-slate-950/75 border border-slate-700 focus:border-cyan-400 outline-none text-white">
+                            </div>
+                            <div>
+                                <label for="inq-phone" class="block text-sm font-semibold text-slate-200 mb-2">Phone Number *</label>
+                                <input id="inq-phone" type="tel" required placeholder="+91 9714819110" class="w-full px-4 py-3.5 rounded-xl bg-slate-950/75 border border-slate-700 focus:border-cyan-400 outline-none text-white">
+                            </div>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="inq-service" class="block text-sm font-semibold text-slate-200 mb-2">Required Service *</label>
+                                <select id="inq-service" required class="w-full px-4 py-3.5 rounded-xl bg-slate-950/75 border border-slate-700 focus:border-cyan-400 outline-none text-white">
+                                    <option value="Multi-Page Web Development">Multi-Page Web Development</option>
+                                    <option value="UI/UX & Animation Design">UI/UX & Animation Design</option>
+                                    <option value="E-Commerce Store">E-Commerce Store</option>
+                                    <option value="SEO & Speed Optimization">SEO & Speed Optimization</option>
+                                    <option value="Custom Web Application">Custom Web Application</option>
+                                    <option value="Maintenance & Handover">Maintenance & Handover</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="inq-email" class="block text-sm font-semibold text-slate-200 mb-2">Email (Optional)</label>
+                                <input id="inq-email" type="email" placeholder="you@example.com" class="w-full px-4 py-3.5 rounded-xl bg-slate-950/75 border border-slate-700 focus:border-cyan-400 outline-none text-white">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="inq-notes" class="block text-sm font-semibold text-slate-200 mb-2">Project Details</label>
+                            <textarea id="inq-notes" rows="4" placeholder="Timeline, pages needed, reference links..." class="w-full px-4 py-3.5 rounded-xl bg-slate-950/75 border border-slate-700 focus:border-cyan-400 outline-none text-white"></textarea>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <button type="submit" class="flex-1 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold flex items-center justify-center gap-2 transition">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>Submit & Open WhatsApp</span>
+                            </button>
+                            <button type="button" id="emailDraftBtn" class="px-6 py-4 rounded-xl glass hover:bg-slate-800 text-white font-bold flex items-center justify-center gap-2 transition">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span>Email Inquiry</span>
+                            </button>
+                        </div>
+                        <p id="inq-status" class="text-sm text-emerald-300 hidden font-medium"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Sticky Mobile WhatsApp Inquiry Bar -->
+    <div class="fixed bottom-0 inset-x-0 z-40 lg:hidden glass border-t border-slate-800 px-4 py-3 flex items-center gap-3">
+        <button type="button" onclick="navigateTo('contact')" class="flex-1 py-3 rounded-xl bg-slate-800 text-white font-bold text-sm">Inquiry Form</button>
+        <a href="https://wa.me/919714819110?text=Hello%20%26%20Welcome%20to%20Digital%20Web%20Solution!" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span>WhatsApp</span>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="glass border-t border-slate-800/80 py-8 text-center text-slate-400 text-sm">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>© 2026 <strong class="text-white">Digital Web Solution</strong>. All rights reserved.</p>
+            <div class="flex flex-wrap items-center justify-center gap-5">
+                <a href="tel:+919714819110" class="hover:text-cyan-300">+91 9714819110</a>
+                <a href="mailto:patelavi057@gmail.com" class="hover:text-cyan-300">patelavi057@gmail.com</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const WHATSAPP_NUMBER = '919714819110';
+        const CONTACT_EMAIL = 'patelavi057@gmail.com';
+        const DEFAULT_WA_MESSAGE = 'Hello & Welcome to Digital Web Solution!';
+
+        function buildWhatsAppUrl(message) {
+            return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+        }
+
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            const target = document.getElementById(pageId);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.toggle('active-nav', link.dataset.page === pageId);
+            });
+
+            document.getElementById('mobile-menu').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function selectServiceAndInquire(serviceName) {
+            const select = document.getElementById('inq-service');
+            if (select) {
+                const exists = Array.from(select.options).some(opt => opt.value === serviceName);
+                if (!exists) {
+                    const opt = new Option(serviceName, serviceName);
+                    select.add(opt);
+                }
+                select.value = serviceName;
+            }
+            navigateTo('contact');
+        }
+
+        function filterPortfolio(category, btnEl) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = 'filter-btn px-5 py-2.5 rounded-full glass text-slate-200 hover:text-white font-semibold text-sm';
+            });
+            if (btnEl) {
+                btnEl.className = 'filter-btn px-5 py-2.5 rounded-full bg-cyan-400 text-slate-950 font-bold text-sm';
+            }
+            document.querySelectorAll('.portfolio-card').forEach(card => {
+                const show = category === 'all' || card.classList.contains(category);
+                card.style.display = show ? 'block' : 'none';
+            });
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Home Quick Inquiry -> Direct WhatsApp with pre-filled details
+        document.getElementById('homeInquiryForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('home-name').value.trim();
+            const phone = document.getElementById('home-phone').value.trim();
+            const service = document.getElementById('home-service').value;
+            const msg = `${DEFAULT_WA_MESSAGE}\nName: ${name}\nPhone: ${phone}\nService: ${service}`;
+            window.open(buildWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
+            const feedback = document.getElementById('home-feedback');
+            feedback.textContent = 'Opening WhatsApp with your inquiry details...';
+            feedback.classList.remove('hidden');
+        });
+
+        // Full Contact Page Inquiry -> Direct WhatsApp with pre-filled details
+        document.getElementById('fullInquiryForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('inq-name').value.trim();
+            const phone = document.getElementById('inq-phone').value.trim();
+            const service = document.getElementById('inq-service').value;
+            const email = document.getElementById('inq-email').value.trim();
+            const notes = document.getElementById('inq-notes').value.trim();
+
+            const lines = [
+                DEFAULT_WA_MESSAGE,
+                `Name: ${name}`,
+                `Phone: ${phone}`,
+                `Service: ${service}`
+            ];
+            if (email) lines.push(`Email: ${email}`);
+            if (notes) lines.push(`Details: ${notes}`);
+
+            window.open(buildWhatsAppUrl(lines.join('\n')), '_blank', 'noopener,noreferrer');
+            const status = document.getElementById('inq-status');
+            status.textContent = 'WhatsApp inquiry opened with your details (client-side redirect; no backend storage).';
+            status.classList.remove('hidden');
+        });
+
+        // Optional Email Inquiry fallback
+        document.getElementById('emailDraftBtn').addEventListener('click', () => {
+            const name = document.getElementById('inq-name').value.trim() || 'Visitor';
+            const phone = document.getElementById('inq-phone').value.trim() || 'Not provided';
+            const service = document.getElementById('inq-service').value;
+            const notes = document.getElementById('inq-notes').value.trim();
+            const subject = encodeURIComponent(`Inquiry: ${service} - Digital Web Solution`);
+            const body = encodeURIComponent(`${DEFAULT_WA_MESSAGE}\nName: ${name}\nPhone: ${phone}\nService: ${service}\nDetails: ${notes}`);
+            window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+        });
+    </script>
+</body>
+</html>
